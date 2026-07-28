@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Base — reset, document defaults, shared helpers
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* JS handles smooth scrolling so it can respect reduced-motion */
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    cursor: none;
+    transition: background var(--transition-base), color var(--transition-base);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Shared surface: frosted-glass card used by nav, cards and buttons
+   -------------------------------------------------------------------------- */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility helpers
+   -------------------------------------------------------------------------- */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    z-index: 2000;
+    padding: 12px 24px;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--accent-primary);
+    color: #fff;
+    text-decoration: none;
+    transition: top var(--transition-base);
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keyboard focus stays visible even though the mouse cursor is hidden */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal
+   -------------------------------------------------------------------------- */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-animate.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Boot error (shown when content.json cannot be fetched)
+   -------------------------------------------------------------------------- */
+.boot-error {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    max-width: 640px;
+    margin: auto;
+    padding: 40px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+.boot-error[hidden] {
+    display: none;
+}
+
+.boot-error h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.boot-error p {
+    color: var(--text-secondary);
+}
+
+.boot-error code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.boot-error pre {
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--card-hover-bg);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.boot-error a {
+    color: var(--accent-light);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — disable decorative animation for users who ask for it
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    .scroll-animate {
+        opacity: 1;
+        transform: none;
+    }
+}

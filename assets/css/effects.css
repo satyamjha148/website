@@ -1,0 +1,652 @@
+/* ==========================================================================
+   3D effects — particle canvas, cursor spotlight, card tilt, hero device
+   Loaded after components.css so it can override card transforms.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Particle canvas — sits above the gradient background, below the content
+   -------------------------------------------------------------------------- */
+#scene3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+[data-theme="light"] #scene3d {
+    opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   Cursor spotlight
+   -------------------------------------------------------------------------- */
+/* A fixed-size gradient disc that is TRANSLATED, not re-rendered. The old
+   version animated `background`, which re-rasterised a full-viewport gradient
+   on every mouse move. */
+.spotlight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 900px;
+    height: 900px;
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: radial-gradient(circle closest-side, var(--card-hover-bg), transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Card tilt + glare
+   -------------------------------------------------------------------------- */
+.tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color var(--transition-slow),
+                box-shadow var(--transition-slow);
+}
+
+/* The glare needs a clipping, positioned parent */
+.stat-card,
+.contact-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.tilt-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    transition: opacity var(--transition-base);
+    background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 255, 255, 0.16),
+        transparent 65%
+    );
+}
+
+[data-theme="light"] .tilt-glare {
+    background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 255, 255, 0.75),
+        transparent 65%
+    );
+}
+
+/* Buttons ease back after the magnet effect releases */
+.btn,
+.pricing-button,
+.theme-toggle {
+    will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Hero layout — copy on the left, device on the right
+   -------------------------------------------------------------------------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 60px;
+    text-align: left;
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Smaller than the single-column original — it shares the row with the device */
+.hero h1 {
+    font-size: clamp(34px, 4.4vw, 62px);
+    margin-bottom: 20px;
+}
+
+.hero .hero-badge {
+    margin-bottom: 26px;
+}
+
+.hero .hero-description {
+    margin-bottom: 36px;
+}
+
+.hero .hero-description {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.hero .hero-buttons {
+    justify-content: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   3D phone
+   -------------------------------------------------------------------------- */
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* room for the floating chips that sit outside the device */
+    padding: 0 130px 0 80px;
+    perspective: 1400px;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+.phone-stage {
+    position: relative;
+    transform-style: preserve-3d;
+    animation: phoneFloat 6s ease-in-out infinite;
+}
+
+@keyframes phoneFloat {
+    0%, 100% { transform: translateY(-10px); }
+    50%      { transform: translateY(14px); }
+}
+
+.phone {
+    position: relative;
+    width: 275px;
+    height: 555px;
+    padding: 12px;
+    border-radius: 46px;
+    transform: rotateY(-18deg) rotateX(6deg);
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    background: linear-gradient(150deg, #2c2c38, #121218 55%, #24242e);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 60px 90px -30px rgba(0, 0, 0, 0.75),
+        0 0 70px var(--shadow-color),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="light"] .phone {
+    background: linear-gradient(150deg, #ffffff, #dfeeed 55%, #ffffff);
+    border-color: rgba(20, 184, 166, 0.3);
+    box-shadow:
+        0 50px 80px -30px rgba(13, 148, 136, 0.4),
+        0 0 60px var(--shadow-color);
+}
+
+/* Screen */
+.phone-screen {
+    position: relative;
+    height: 100%;
+    padding: 34px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+    border-radius: 36px;
+    background:
+        radial-gradient(circle at 20% 0%, var(--gradient-2), transparent 55%),
+        linear-gradient(170deg, rgba(20, 20, 30, 0.96), rgba(8, 8, 12, 0.99));
+}
+
+[data-theme="light"] .phone-screen {
+    background:
+        radial-gradient(circle at 20% 0%, var(--gradient-2), transparent 55%),
+        linear-gradient(170deg, #ffffff, #eefaf8);
+}
+
+/* Dynamic island */
+.phone-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 84px;
+    height: 22px;
+    border-radius: 14px;
+    background: #050508;
+}
+
+[data-theme="light"] .phone-island {
+    background: #0f172a;
+}
+
+.phone-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-primary);
+    opacity: 0.85;
+    padding: 0 4px;
+}
+
+.phone-status i {
+    margin-left: 5px;
+    font-size: 9px;
+}
+
+.phone-greeting h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.phone-greeting p {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.phone-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.phone-metric {
+    padding: 12px 10px;
+    border-radius: 14px;
+    background: var(--card-hover-bg);
+    border: 1px solid var(--border-color);
+}
+
+.phone-metric strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.phone-metric span {
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+/* Little animated chart */
+.phone-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 76px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    background: var(--card-hover-bg);
+    border: 1px solid var(--border-color);
+}
+
+.phone-chart span {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, var(--accent-light), var(--accent-secondary));
+    transform-origin: bottom;
+    animation: barPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.75; }
+    50%      { transform: scaleY(1);    opacity: 1; }
+}
+
+.phone-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phone-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+}
+
+.phone-row i {
+    font-size: 10px;
+    color: var(--accent-light);
+}
+
+.phone-tabs {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: auto;
+    padding: 12px 4px 4px;
+    border-top: 1px solid var(--border-color);
+}
+
+.phone-tabs i {
+    font-size: 13px;
+    color: var(--text-secondary);
+    opacity: 0.55;
+}
+
+.phone-tabs i:first-child {
+    color: var(--accent-light);
+    opacity: 1;
+}
+
+/* Floating tech chips around the device */
+.phone-chip {
+    position: absolute;
+    z-index: 3;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-primary);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-hover);
+    box-shadow: 0 12px 30px var(--shadow-color);
+    animation: chipFloat 5s ease-in-out infinite;
+}
+
+.phone-chip i {
+    margin-right: 7px;
+    color: var(--accent-light);
+}
+
+/* Offsets must clear the device: inside a preserve-3d context the rotated
+   phone paints over anything overlapping it, regardless of z-index. */
+.phone-chip:nth-of-type(1) { top: 10%;   left: -70px;   animation-delay: 0s; }
+.phone-chip:nth-of-type(2) { top: 44%;   right: -125px; animation-delay: 1.2s; }
+.phone-chip:nth-of-type(3) { bottom: 14%; left: -58px;  animation-delay: 2.4s; }
+
+@keyframes chipFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-16px); }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero-text {
+        align-items: center;
+    }
+
+    .hero .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero .hero-buttons {
+        justify-content: center;
+    }
+
+    .phone {
+        width: 250px;
+        height: 510px;
+        transform: rotateY(-10deg) rotateX(4deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .spotlight {
+        display: none;
+    }
+
+    #scene3d {
+        opacity: 0.5;
+    }
+
+    .phone {
+        width: 220px;
+        height: 450px;
+        border-radius: 38px;
+    }
+
+    .phone-screen {
+        border-radius: 30px;
+        padding: 30px 14px 12px;
+    }
+
+    .phone-chip {
+        font-size: 10px;
+        padding: 7px 12px;
+    }
+
+    .phone-chip:nth-of-type(1) { left: -40px; }
+    .phone-chip:nth-of-type(2) { right: -80px; }
+    .phone-chip:nth-of-type(3) { left: -34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phone-stage,
+    .phone-chip,
+    .phone-chart span {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   Signature details — progress bar, nav pill, staggered reveals, ticker,
+   card depth, grain, scrollbar
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Scroll progress
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+    width: 100%;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    will-change: transform;
+    background: linear-gradient(90deg, var(--accent-light), var(--accent-primary), var(--accent-secondary));
+    box-shadow: 0 0 14px var(--shadow-color);
+}
+
+/* --------------------------------------------------------------------------
+   Sliding nav indicator
+   -------------------------------------------------------------------------- */
+.nav-links {
+    position: relative;
+}
+
+.nav-pill {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: -1;
+    height: 34px;
+    width: 0;
+    margin-top: -17px;
+    border-radius: 20px;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--card-hover-bg);
+    border: 1px solid var(--border-color);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Staggered card reveals
+   -------------------------------------------------------------------------- */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(38px) scale(0.97);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Depth inside project cards — the image and text sit on different planes,
+   so tilting the card parallaxes them against each other.
+   -------------------------------------------------------------------------- */
+.project-card.tilt .project-image {
+    transform: translateZ(28px);
+    transition: transform var(--transition-slow);
+}
+
+.project-card.tilt .project-content {
+    transform: translateZ(45px);
+    transition: transform var(--transition-slow);
+}
+
+.skill-card.tilt .skill-icon,
+.pricing-card.tilt .pricing-price,
+.stat-card.tilt .stat-number {
+    transform: translateZ(38px);
+}
+
+/* --------------------------------------------------------------------------
+   Tech ticker
+   -------------------------------------------------------------------------- */
+.ticker {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 22px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    width: max-content;
+    animation: tickerScroll 38s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    transition: color var(--transition-base);
+}
+
+.ticker-item:hover {
+    color: var(--accent-light);
+}
+
+.ticker-item i {
+    font-size: 20px;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes tickerScroll {
+    /* the list is rendered twice, so -50% is one seamless lap */
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Film grain — static overlay, costs nothing to animate because it doesn't
+   -------------------------------------------------------------------------- */
+.grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grainShift 8s steps(6) infinite;
+}
+
+@keyframes grainShift {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-4%, 3%); }
+    40%  { transform: translate(3%, -4%); }
+    60%  { transform: translate(-3%, -3%); }
+    80%  { transform: translate(4%, 2%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    border: 2px solid var(--bg-primary);
+    background: linear-gradient(180deg, var(--accent-light), var(--accent-secondary));
+}
+
+@media (max-width: 768px) {
+    .ticker-item {
+        font-size: 14px;
+    }
+
+    .ticker-track {
+        gap: 38px;
+    }
+
+    .grain {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track,
+    .grain {
+        animation: none;
+    }
+
+    .reveal-item {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Four stat cards need a smaller minimum to fit one row inside .about-content
+   (max-width 850px); the default 220px track wrapped the last card. */
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}

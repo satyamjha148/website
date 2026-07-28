@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Design tokens
+   Every colour, radius and timing used in the project lives here.
+   Change the palette in one place and the whole site follows.
+   ========================================================================== */
+
+:root {
+    /* --- Dark theme (default) --- */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: rgba(17, 17, 27, 0.6);
+    --text-primary: #fff;
+    --text-secondary: #aaa;
+
+    --accent-primary: #8b5cf6;
+    --accent-secondary: #6366f1;
+    --accent-light: #a78bfa;
+
+    --border-color: rgba(139, 92, 246, 0.2);
+    --border-hover: rgba(139, 92, 246, 0.5);
+    --shadow-color: rgba(139, 92, 246, 0.2);
+    --grid-color: rgba(139, 92, 246, 0.05);
+
+    --gradient-1: rgba(120, 119, 198, 0.15);
+    --gradient-2: rgba(139, 92, 246, 0.15);
+    --gradient-3: rgba(59, 130, 246, 0.1);
+
+    --shape-1: rgba(99, 102, 241, 0.4);
+    --shape-2: rgba(168, 85, 247, 0.35);
+    --shape-3: rgba(59, 130, 246, 0.3);
+
+    --card-hover-bg: rgba(139, 92, 246, 0.1);
+
+    /* Glass surfaces — overridden per theme so cards only need one rule */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --glass-blur: blur(20px) saturate(180%);
+
+    /* --- Spacing & shape --- */
+    --radius-sm: 15px;
+    --radius-md: 25px;
+    --radius-lg: 30px;
+    --radius-pill: 50px;
+
+    --space-section: 120px;
+    --container-max: 1400px;
+    --container-pad: 40px;
+
+    /* --- Motion --- */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.4s ease;
+
+    /* --- Typography --- */
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* --- Light theme --- */
+[data-theme="light"] {
+    --bg-primary: #e0f2f1;
+    --bg-secondary: rgba(255, 255, 255, 0.6);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+
+    --accent-primary: #14b8a6;
+    --accent-secondary: #0d9488;
+    --accent-light: #2dd4bf;
+
+    --border-color: rgba(20, 184, 166, 0.2);
+    --border-hover: rgba(20, 184, 166, 0.5);
+    --shadow-color: rgba(20, 184, 166, 0.15);
+    --grid-color: rgba(20, 184, 166, 0.08);
+
+    --gradient-1: rgba(153, 246, 228, 0.2);
+    --gradient-2: rgba(94, 234, 212, 0.15);
+    --gradient-3: rgba(45, 212, 191, 0.12);
+
+    --shape-1: rgba(20, 184, 166, 0.15);
+    --shape-2: rgba(45, 212, 191, 0.12);
+    --shape-3: rgba(13, 148, 136, 0.12);
+
+    --card-hover-bg: rgba(20, 184, 166, 0.05);
+
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: rgba(20, 184, 166, 0.2);
+    --glass-shadow: 0 8px 32px rgba(20, 184, 166, 0.1);
+}

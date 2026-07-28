@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Responsive overrides — loaded last so it wins over the base rules
+   ========================================================================== */
+
+/* --- Tablets & phones ---------------------------------------------------- */
+@media (max-width: 768px) {
+    :root {
+        --space-section: 80px;
+        --container-pad: 25px;
+    }
+
+    body {
+        cursor: auto;
+    }
+
+    .cursor,
+    .cursor-dot {
+        display: none;
+    }
+
+    .theme-toggle {
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        cursor: pointer;
+    }
+
+    .theme-toggle i {
+        font-size: 18px;
+    }
+
+    nav {
+        padding: 15px 25px;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 85px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        flex-direction: column;
+        gap: 25px;
+        width: 90%;
+        max-width: 320px;
+        padding: 35px 30px;
+        border-radius: var(--radius-md);
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+    }
+
+    [data-theme="light"] .nav-links {
+        background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .hero {
+        min-height: 90vh;
+        padding: 130px 20px 80px;
+    }
+
+    .section-title {
+        margin-bottom: 50px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        gap: 25px;
+    }
+
+    .skill-card {
+        padding: 35px 30px;
+    }
+
+    .project-content {
+        padding: 30px 25px;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+
+    .stats-grid {
+        gap: 25px;
+        margin-top: 50px;
+    }
+
+    .stat-card {
+        padding: 35px 25px;
+    }
+
+    .pricing-card {
+        padding: 35px 30px;
+    }
+
+    .pricing-card h3 {
+        font-size: 22px;
+    }
+
+    .pricing-price {
+        font-size: 42px;
+    }
+
+    .pricing-badge {
+        padding: 7px 16px;
+        font-size: 10px;
+    }
+
+    .pricing-button {
+        padding: 14px 28px;
+        font-size: 14px;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+        gap: 20px;
+    }
+
+    .contact-card {
+        padding: 30px 20px;
+    }
+}
+
+/* --- Small phones -------------------------------------------------------- */
+@media (max-width: 480px) {
+    :root {
+        --space-section: 70px;
+        --container-pad: 20px;
+    }
+
+    nav {
+        padding: 12px 20px;
+    }
+
+    .hero {
+        padding: 120px 20px 70px;
+    }
+
+    .hero-badge {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 14px 32px;
+        font-size: 14px;
+    }
+
+    .skill-card {
+        padding: 30px 25px;
+    }
+
+    .project-content {
+        padding: 28px 22px;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+
+    .stat-card {
+        padding: 30px 20px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 28px 20px;
+    }
+}
+
+/* --- Devices without a precise pointer (touch) --------------------------- */
+@media (hover: none) {
+    body {
+        cursor: auto;
+    }
+
+    .cursor,
+    .cursor-dot {
+        display: none;
+    }
+}
+
+/* --- Print --------------------------------------------------------------- */
+@media print {
+    .bg-animation,
+    .cursor,
+    .cursor-dot,
+    .theme-toggle,
+    nav {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    .scroll-animate {
+        opacity: 1;
+        transform: none;
+    }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Satyam Kumar Jha — Flutter Developer</title>
+    <meta name="description" content="Flutter developer with 2+ years shipping cross-platform iOS and Android apps. Delhi, India.">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Satyam Kumar Jha — Flutter Developer">
+    <meta property="og:description" content="Flutter developer with 2+ years shipping cross-platform iOS and Android apps. Delhi, India.">
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets: load order matters (tokens → base → layout → components → responsive) -->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/effects.css">
+
+    <!-- Resolves the theme before first paint to avoid a flash of the wrong one.
+         Saved choice wins; otherwise follow the operating system. -->
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') theme = saved;
+            } catch (e) { /* storage blocked (private mode) */ }
+
+            if (!theme) {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Reading progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Film grain -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Custom cursor (hidden on touch / small screens) -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Theme toggle -->
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <!-- Animated background -->
+    <div class="bg-animation" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <!-- 3D particle field + cursor spotlight -->
+    <canvas id="scene3d" aria-hidden="true"></canvas>
+    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+    <!-- Navigation (links rendered from assets/data/content.json) -->
+    <nav aria-label="Main">
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <main id="main" class="container">
+        <!-- Every section below is populated by assets/js/render.js -->
+        <section id="home" class="hero"></section>
+
+        <!-- Infinite tech ticker (items from content.json → ticker) -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+
+        <section id="skills" class="scroll-animate" aria-labelledby="skills-title"></section>
+
+        <section id="projects" class="scroll-animate" aria-labelledby="projects-title"></section>
+
+        <section id="about" class="scroll-animate" aria-labelledby="about-title"></section>
+
+        <section id="pricing" class="scroll-animate" aria-labelledby="pricing-title"></section>
+
+        <section id="contact" class="scroll-animate" aria-labelledby="contact-title"></section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter"></footer>
+
+    <!-- Shown only if content.json / the JS modules fail to load (e.g. opened via file://) -->
+    <div class="boot-error" id="bootError" hidden>
+        <h2>Couldn't load the site content</h2>
+        <p>This portfolio loads its text from <code>assets/data/content.json</code>, which browsers block when a page is opened directly from disk.</p>
+        <p>Start a local server from the project folder and reload:</p>
+        <pre><code>python3 -m http.server 8000</code></pre>
+        <p>Then open <a href="http://localhost:8000">http://localhost:8000</a></p>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+    <script>
+        // Fallback notice: module scripts never run on file:// so app.js can't report the error itself.
+        setTimeout(function () {
+            if (!document.documentElement.hasAttribute('data-app-ready')) {
+                var el = document.getElementById('bootError');
+                if (el) el.hidden = false;
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "title": "Satyam Kumar Jha — Flutter Developer & Mobile App Engineer",
+    "description": "Flutter developer with 2+ years shipping cross-platform iOS and Android apps — Dart, GetX, Firebase, Stripe and Razorpay. Based in Delhi, India.",
+    "author": "Satyam Kumar Jha",
+    "year": 2026
+  },
+
+  "nav": {
+    "menuLabel": "Open navigation menu",
+    "themeToggleLabel": "Toggle colour theme",
+    "links": [
+      { "id": "home", "label": "Home" },
+      { "id": "skills", "label": "Skills" },
+      { "id": "projects", "label": "Work" },
+      { "id": "about", "label": "About" },
+      { "id": "pricing", "label": "Pricing" },
+      { "id": "contact", "label": "Contact" }
+    ]
+  },
+
+  "hero": {
+    "badge": "Available for freelance projects",
+    "greeting": "Hi, I'm Satyam Kumar Jha",
+    "highlight": "Flutter Developer & Mobile App Engineer",
+    "description": "I build and ship cross-platform apps for iOS and Android — from location discovery and e-wallets to marketplaces. 2+ years of Dart, GetX, Firebase and payment integrations in production, with real users on the other end.",
+    "buttons": [
+      { "label": "See My Apps", "href": "#projects", "variant": "primary" },
+      { "label": "Let's Talk", "href": "#contact", "variant": "secondary", "icon": "fas fa-arrow-right" }
+    ],
+    "showcase": {
+      "statusTime": "9:41",
+      "headline": "Good morning, Satyam",
+      "subline": "Pinntag · 3 releases shipped this week",
+      "metrics": [
+        { "value": "1.2k+", "label": "Active users supported" },
+        { "value": "40%", "label": "Fewer dropped frames" }
+      ],
+      "rows": [
+        { "icon": "fas fa-location-dot", "label": "Check-in & community feed — live" },
+        { "icon": "fas fa-credit-card", "label": "Stripe payments — integrated" },
+        { "icon": "fas fa-bell", "label": "Firebase messaging — active" }
+      ],
+      "tabs": [
+        "fas fa-house",
+        "fas fa-chart-simple",
+        "fas fa-bell",
+        "fas fa-user"
+      ],
+      "chips": [
+        { "icon": "fas fa-mobile-screen", "label": "Flutter" },
+        { "icon": "fas fa-code", "label": "Dart" },
+        { "icon": "fas fa-fire", "label": "Firebase" }
+      ]
+    }
+  },
+
+  "ticker": [
+    { "icon": "fas fa-mobile-screen", "label": "Flutter" },
+    { "icon": "fas fa-code", "label": "Dart" },
+    { "icon": "fas fa-layer-group", "label": "GetX MVC" },
+    { "icon": "fas fa-fire", "label": "Firebase" },
+    { "icon": "fas fa-database", "label": "Firestore" },
+    { "icon": "fas fa-credit-card", "label": "Stripe" },
+    { "icon": "fas fa-indian-rupee-sign", "label": "Razorpay" },
+    { "icon": "fas fa-cloud", "label": "REST APIs" },
+    { "icon": "fab fa-git-alt", "label": "Git & BitBucket" },
+    { "icon": "fab fa-jira", "label": "Jira / Agile" },
+    { "icon": "fab fa-android", "label": "Android Studio" },
+    { "icon": "fab fa-app-store-ios", "label": "iOS & Play Store" }
+  ],
+
+  "skills": {
+    "title": "What I Do",
+    "items": [
+      {
+        "icon": "fas fa-mobile-screen-button",
+        "title": "Cross-Platform Development",
+        "description": "Flutter and Dart apps that ship to both iOS and Android from one codebase — including multi-flavour builds for dev, staging and production."
+      },
+      {
+        "icon": "fas fa-layer-group",
+        "title": "Architecture & State",
+        "description": "Feature-modular apps built on GetX MVC — business detail, rewards, search and filters as independent, testable modules rather than one tangled tree."
+      },
+      {
+        "icon": "fas fa-credit-card",
+        "title": "Payments & Integrations",
+        "description": "Stripe and Razorpay gateways wired into production checkout flows, backed by REST APIs and secure transaction handling."
+      },
+      {
+        "icon": "fas fa-fire",
+        "title": "Firebase & Realtime",
+        "description": "Auth, Firestore, Cloud Messaging and dynamic links — real-time sync across web and mobile, supporting 1,200+ active users with zero downtime."
+      },
+      {
+        "icon": "fas fa-gauge-high",
+        "title": "Performance Optimisation",
+        "description": "Cut frame drops by ~40% via renderer migration and animation de-duplication, and reduced app startup time by 20% through profiling."
+      },
+      {
+        "icon": "fas fa-wand-magic-sparkles",
+        "title": "Custom UI & Motion",
+        "description": "A liquid-glass widget library with platform-specific rendering — native iOS blur with an Android glassmorphism fallback, no black-flash artifacts."
+      }
+    ]
+  },
+
+  "projects": {
+    "title": "Apps I've Shipped",
+    "items": [
+      {
+        "title": "Pinntag",
+        "description": "Location-discovery app for businesses, events, deals and rewards. Built check-in and a community feed with optimistic-update social interactions, Firebase auth/messaging/dynamic links and Stripe payments — plus a tiered GPS strategy that fixed Android location stalls.",
+        "image": "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=600&fit=crop",
+        "alt": "Map-based location discovery app interface",
+        "tags": ["Flutter", "GetX", "Firebase", "Stripe", "Google Maps"],
+        "links": [
+          { "label": "Current role at Pinntag", "href": "#contact", "icon": "fas fa-arrow-right", "iconPosition": "after" }
+        ]
+      },
+      {
+        "title": "Xpay",
+        "description": "E-wallet and e-commerce app for the Maldives market. Integrated Stripe and REST APIs — engagement rose 30% within three months of launch — and kept Firestore + Cloud Messaging in sync across web and mobile for 1,200+ active users with zero downtime.",
+        "image": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=600&fit=crop",
+        "alt": "Mobile e-wallet and payments app",
+        "tags": ["Flutter", "Stripe", "Firestore", "Cloud Messaging"],
+        "links": [
+          { "label": "Built at NzSoftech", "href": "#contact", "icon": "fas fa-arrow-right", "iconPosition": "after" }
+        ]
+      },
+      {
+        "title": "Bookchor",
+        "description": "Cross-platform marketplace for buying and selling second-hand books, live on iOS and Android. Customer interaction rose 25% in the first month, with Razorpay checkout and Firebase push notifications for real-time order and listing alerts.",
+        "image": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=600&fit=crop",
+        "alt": "Second-hand book marketplace app",
+        "tags": ["Flutter", "Firebase", "PHP", "Razorpay"],
+        "links": [
+          {
+            "label": "Google Play",
+            "href": "https://play.google.com/store/apps/details?id=booksfortune.bookchor",
+            "icon": "fab fa-google-play",
+            "iconPosition": "before"
+          }
+        ]
+      },
+      {
+        "title": "Smart Library",
+        "description": "School library management app covering book cataloguing, student data and reservation workflows on a single cross-platform interface, with Razorpay handling fine collection and renewals.",
+        "image": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&h=600&fit=crop",
+        "alt": "Library management application",
+        "tags": ["Flutter", "Firebase", "PHP", "Razorpay"],
+        "links": [
+          {
+            "label": "Google Play",
+            "href": "https://play.google.com/store/apps/details?id=com.bookchor.smart.library",
+            "icon": "fab fa-google-play",
+            "iconPosition": "before"
+          }
+        ]
+      }
+    ]
+  },
+
+  "about": {
+    "title": "About Me",
+    "paragraphs": [
+      "I'm a Flutter developer based in Delhi, India, with 2+ years of experience building and shipping cross-platform mobile applications for iOS and Android. I work in Dart with GetX, Firebase, REST APIs and payment gateways like Stripe and Razorpay — and I care most about what happens after launch: frame rates, startup time, and apps that hold up with real users on them.",
+      "I hold a B.Tech in Information Technology from Guru Tegh Bahadur Institute of Technology, New Delhi. I'm currently at Pinntag, and previously worked at Bookchor.com and NzSoftech, where I led Agile sprints with Jira and Git across a four-person mobile team."
+    ],
+    "stats": [
+      { "value": 4, "suffix": "+", "label": "Apps shipped to iOS & Android" },
+      { "value": 2, "suffix": "+", "label": "Years building with Flutter" },
+      { "value": 1200, "suffix": "+", "label": "Active users supported" },
+      { "value": 40, "suffix": "%", "label": "Fewer dropped frames" }
+    ]
+  },
+
+  "pricing": {
+    "title": "Work With Me",
+    "plans": [
+      {
+        "badge": "MVP Bundle",
+        "name": "App MVP",
+        "description": "A working cross-platform app in your users' hands.",
+        "price": "$500",
+        "priceNote": "onwards",
+        "featured": false,
+        "features": [
+          "Flutter app for iOS and Android",
+          "Up to 5 core screens with custom UI",
+          "Firebase auth and push notifications",
+          "REST API integration",
+          "1 month free support"
+        ],
+        "cta": { "label": "Start a project", "href": "#contact" }
+      },
+      {
+        "badge": "Full Build",
+        "name": "Production app",
+        "description": "The complete product — payments, realtime and store launch.",
+        "price": "$2,000",
+        "priceNote": "onwards",
+        "featured": true,
+        "features": [
+          "End-to-end Flutter development",
+          "Stripe or Razorpay payment integration",
+          "Firestore realtime sync + Cloud Messaging",
+          "Multi-flavour builds (dev / staging / prod)",
+          "App Store and Play Store deployment",
+          "2 months free support"
+        ],
+        "cta": { "label": "Start a project", "href": "#contact" }
+      },
+      {
+        "badge": "Optimisation",
+        "name": "Fix & tune",
+        "description": "For an app that already exists but doesn't feel right.",
+        "price": "$1,000",
+        "priceNote": "onwards",
+        "featured": false,
+        "features": [
+          "Performance audit and profiling",
+          "Frame drop and jank elimination",
+          "Startup time reduction",
+          "State management refactor (GetX MVC)",
+          "CI/CD-ready build configuration",
+          "1 month free support"
+        ],
+        "cta": { "label": "Start a project", "href": "#contact" }
+      }
+    ]
+  },
+
+  "contact": {
+    "title": "Let's Build Something",
+    "intro": "Got an app idea, or one that needs rescuing? I'm open to freelance projects and full-time roles. Drop me a line and let's talk about it.",
+    "channels": [
+      {
+        "icon": "fas fa-envelope",
+        "title": "Email",
+        "value": "satyamjha9911@gmail.com",
+        "href": "mailto:satyamjha9911@gmail.com",
+        "external": false
+      },
+      {
+        "icon": "fab fa-linkedin",
+        "title": "LinkedIn",
+        "value": "Satyam Kumar Jha",
+        "href": "https://www.linkedin.com/in/satyam-kumar-jha-2b14b11a4/",
+        "external": true
+      },
+      {
+        "icon": "fab fa-github",
+        "title": "GitHub",
+        "value": "satyamjha148",
+        "href": "https://github.com/satyamjha148",
+        "external": true
+      },
+      {
+        "icon": "fas fa-location-dot",
+        "title": "Based in",
+        "value": "Delhi, India",
+        "href": "#contact",
+        "external": false
+      }
+    ]
+  },
+
+  "footer": {
+    "copyright": "© {year} Satyam Kumar Jha. All rights reserved.",
+    "note": "Flutter developer · Delhi, India · Built with vanilla HTML, CSS and JavaScript."
+  }
+}
