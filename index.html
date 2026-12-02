@@ -1,127 +1,108 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="matte">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Satyam Kumar Jha — Flutter Developer</title>
-    <meta name="description" content="Flutter developer with 2+ years shipping cross-platform iOS and Android apps. Delhi, India.">
-    <meta name="theme-color" content="#0a0a0a">
-
-    <!-- Open Graph / social preview -->
+    <title>Satyam Kumar Jha — Mobile Software Engineer (Flutter)</title>
+    <meta name="description" content="Mobile software engineer with 3 years shipping production Flutter apps for iOS and Android. Delhi, India.">
+    <meta name="theme-color" content="#111111">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Satyam Kumar Jha — Flutter Developer">
-    <meta property="og:description" content="Flutter developer with 2+ years shipping cross-platform iOS and Android apps. Delhi, India.">
-
+    <meta property="og:title" content="Satyam Kumar Jha — Mobile Software Engineer (Flutter)">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Stylesheets: load order matters (tokens → base → layout → components → responsive) -->
-    <link rel="stylesheet" href="assets/css/variables.css">
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/components.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/effects.css">
-
-    <!-- Resolves the theme before first paint to avoid a flash of the wrong one.
-         Saved choice wins; otherwise follow the operating system. -->
+    <link rel="stylesheet" href="assets/js/vendor/lenis.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Apply the saved palette before first paint -->
     <script>
         (function () {
-            var theme = null;
             try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'light' || saved === 'dark') theme = saved;
-            } catch (e) { /* storage blocked (private mode) */ }
-
-            if (!theme) {
-                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-            }
-
-            document.documentElement.setAttribute('data-theme', theme);
+                var s = JSON.parse(localStorage.getItem('palette') || 'null');
+                if (!s) return;
+                var r = document.documentElement;
+                if (s.preset) r.setAttribute('data-theme', s.preset);
+                if (s.custom) for (var k in s.custom) r.style.setProperty('--' + k, s.custom[k]);
+            } catch (e) {}
         })();
     </script>
+    <!-- Vercel Web Analytics (only reports when served from Vercel; does nothing locally) -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Reading progress -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <svg class="arcs" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="1200" cy="0" r="180"/><circle cx="1200" cy="0" r="310"/><circle cx="1200" cy="0" r="440"/><circle cx="1200" cy="0" r="570"/><circle cx="1200" cy="0" r="700"/><circle cx="1200" cy="0" r="830"/><circle cx="1200" cy="0" r="960"/><circle cx="0" cy="800" r="140"/><circle cx="0" cy="800" r="260"/><circle cx="0" cy="800" r="380"/><circle cx="0" cy="800" r="500"/><circle cx="0" cy="800" r="620"/><circle cx="0" cy="800" r="740"/></g></svg>
 
-    <!-- Film grain -->
-    <div class="grain" aria-hidden="true"></div>
+    <canvas id="globe" class="globe" aria-hidden="true"></canvas>
 
-    <!-- Custom cursor (hidden on touch / small screens) -->
-    <div class="cursor" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
+    <header class="bar">
+        <a class="brand" href="#top">satyam<span>.dev</span></a>
+        <nav aria-label="Main" id="nav"></nav>
+        <button class="btn-ghost" id="themeBtn" type="button" aria-expanded="false" aria-controls="themePanel">Theme</button>
+    </header>
 
-    <!-- Theme toggle -->
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
-        <i class="fas fa-moon" aria-hidden="true"></i>
-    </button>
-
-    <!-- Animated background -->
-    <div class="bg-animation" aria-hidden="true">
-        <div class="bg-grid"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-        <div class="bg-shape"></div>
-    </div>
-
-    <!-- 3D particle field + cursor spotlight -->
-    <canvas id="scene3d" aria-hidden="true"></canvas>
-    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
-
-    <!-- Navigation (links rendered from assets/data/content.json) -->
-    <nav aria-label="Main">
-        <button class="menu-toggle" id="menuToggle" type="button"
-                aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation menu">
-            <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-        <ul class="nav-links" id="navLinks"></ul>
-    </nav>
-
-    <main id="main" class="container">
-        <!-- Every section below is populated by assets/js/render.js -->
-        <section id="home" class="hero"></section>
-
-        <!-- Infinite tech ticker (items from content.json → ticker) -->
-        <div class="ticker" aria-hidden="true">
-            <div class="ticker-track" id="tickerTrack"></div>
+    <aside class="panel" id="themePanel" hidden aria-label="Customize colours">
+        <h2>Colour theme</h2>
+        <div class="presets" id="presets"></div>
+        <h3>Custom palette</h3>
+        <div class="pickers">
+            <label>Background <input type="color" id="pBg"></label>
+            <label>Text <input type="color" id="pFg"></label>
+            <label>Accent <input type="color" id="pAccent"></label>
         </div>
+        <h3>Accent</h3>
+        <div class="swatches" id="swatches"></div>
+        <button class="btn-ghost" id="resetTheme" type="button">Reset to default</button>
+    </aside>
 
-        <section id="skills" class="scroll-animate" aria-labelledby="skills-title"></section>
-
-        <section id="projects" class="scroll-animate" aria-labelledby="projects-title"></section>
-
-        <section id="about" class="scroll-animate" aria-labelledby="about-title"></section>
-
-        <section id="pricing" class="scroll-animate" aria-labelledby="pricing-title"></section>
-
-        <section id="contact" class="scroll-animate" aria-labelledby="contact-title"></section>
+    <main id="main">
+        <section id="top" class="hero"></section>
+        <section id="apps"></section>
+        <section id="web"></section>
+        <section id="experience"></section>
+        <section id="skills"></section>
+        <section id="contact"></section>
     </main>
 
-    <footer class="site-footer" id="siteFooter"></footer>
+    <footer class="foot" id="foot"></footer>
 
-    <!-- Shown only if content.json / the JS modules fail to load (e.g. opened via file://) -->
-    <div class="boot-error" id="bootError" hidden>
-        <h2>Couldn't load the site content</h2>
-        <p>This portfolio loads its text from <code>assets/data/content.json</code>, which browsers block when a page is opened directly from disk.</p>
-        <p>Start a local server from the project folder and reload:</p>
-        <pre><code>python3 -m http.server 8000</code></pre>
-        <p>Then open <a href="http://localhost:8000">http://localhost:8000</a></p>
+    <div class="player" id="player" role="group" aria-label="Music player">
+        <span class="p-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="p-info"><span class="p-title"></span><span class="p-artist"></span></div>
+        <button class="p-ico p-prev" type="button" aria-label="Previous track" title="Previous">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h1.6v12H5V4Zm10 .6v10.8a.6.6 0 0 1-.95.5L7.6 10.5a.6.6 0 0 1 0-1l6.45-5.4a.6.6 0 0 1 .95.5Z"/></svg>
+        </button>
+        <button class="p-btn" type="button" aria-pressed="false" aria-label="Play music">
+            <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.34-5.89a1.5 1.5 0 0 0 0-2.54L6.3 2.84Z"/></svg>
+            <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .41.34.75.75.75h2.5c.41 0 .75-.34.75-.75V3.75A.75.75 0 0 0 8.25 3h-2.5Zm6 0a.75.75 0 0 0-.75.75v12.5c0 .41.34.75.75.75h2.5c.41 0 .75-.34.75-.75V3.75a.75.75 0 0 0-.75-.75h-2.5Z"/></svg>
+        </button>
+        <button class="p-ico p-next" type="button" aria-label="Next track" title="Next">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M13.4 4H15v12h-1.6V4ZM5 4.6a.6.6 0 0 1 .95-.5l6.45 5.4a.6.6 0 0 1 0 1l-6.45 5.4a.6.6 0 0 1-.95-.5V4.6Z"/></svg>
+        </button>
+        <button class="p-ico p-shuffle" type="button" aria-pressed="false" aria-label="Shuffle" title="Shuffle">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5h2.6c1.4 0 2.6.7 3.4 1.8l2 2.9c.8 1.1 2 1.8 3.4 1.8h3.1M2.5 14.5h2.6c1.4 0 2.6-.7 3.4-1.8M11.4 7.3c.8-1.1 2-1.8 3.4-1.8h2.7M15.5 3.5l2 2-2 2M15.5 12.5l2 2-2 2"/></svg>
+        </button>
+        <div class="p-vol">
+            <button class="p-ico p-mute" type="button" aria-label="Mute" title="Mute">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8H3z"/><path class="wave" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.5a6.5 6.5 0 0 1 0 9"/><path class="x" d="M13.5 8l4 4M17.5 8l-4 4"/></svg>
+            </button>
+            <input class="p-range" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+        </div>
+        <div class="p-prog" aria-hidden="true"><i></i></div>
     </div>
 
-    <script type="module" src="assets/js/app.js"></script>
-    <script>
-        // Fallback notice: module scripts never run on file:// so app.js can't report the error itself.
-        setTimeout(function () {
-            if (!document.documentElement.hasAttribute('data-app-ready')) {
-                var el = document.getElementById('bootError');
-                if (el) el.hidden = false;
-            }
-        }, 2000);
-    </script>
+    <div class="boot-error" id="bootError" hidden>
+        <p>Content failed to load. Check that <code>assets/data/content.js</code> exists.</p>
+    </div>
+
+    <script src="assets/js/vendor/lenis.min.js"></script>
+    <script src="assets/data/content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/landmask.js"></script>
+    <script src="assets/js/globe.js"></script>
+    <script src="assets/js/music.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/smooth.js"></script>
 </body>
 </html>
